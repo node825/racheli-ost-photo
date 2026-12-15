@@ -1,0 +1,25 @@
+[Unit]
+Description=RacheliOstPhoto API
+After=network.target
+
+[Service]
+Type=exec
+User=racheli
+Group=racheli
+WorkingDirectory=/srv/racheli/current/api
+ExecStart=/srv/racheli/current/api/RacheliOstPhoto.Api
+EnvironmentFile=/etc/racheli/api.env
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=20
+
+# Hardening: the process may write only the database, media and log folders.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/racheli/data /srv/racheli/media /srv/racheli/logs
+
+[Install]
+WantedBy=multi-user.target

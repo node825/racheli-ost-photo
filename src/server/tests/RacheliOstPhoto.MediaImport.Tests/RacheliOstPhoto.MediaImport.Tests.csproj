@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests for the media import tool: the pure pieces (prefix map, sort order, arguments) and one end-to-end run. -->
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <!-- The end-to-end test draws a synthetic PNG with the same library Infrastructure decodes it with. -->
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../tools/MediaImport/RacheliOstPhoto.MediaImport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same EXIF fixture the Infrastructure tests use (1600x1000 JPEG, orientation 6, GPS and XMP), linked rather than copied. -->
+    <None Include="../RacheliOstPhoto.Infrastructure.Tests/Fixtures/sample-with-exif.jpg" Link="Fixtures/sample-with-exif.jpg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

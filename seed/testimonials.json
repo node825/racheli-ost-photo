@@ -1,0 +1,44 @@
+[
+  {
+    "authorName": "נועה",
+    "textHe": "רחלי הצליחה לצלם את הבן שלנו בדיוק כמו שהוא: שובב, מצחיק ומתוק. התמונות מהחאלקה תלויות אצלנו בסלון.",
+    "textEn": "Racheli captured our son exactly as he is: mischievous, funny and sweet. The chalaka photos hang in our living room.",
+    "sortOrder": 1,
+    "isPublished": true
+  },
+  {
+    "authorName": "מיכל",
+    "textHe": "הייתי בטוחה שהילדה שלי לא תסתכל למצלמה אפילו פעם אחת. חזרנו הביתה עם עשרות תמונות מהממות.",
+    "textEn": "I was sure my daughter would not look at the camera even once. We came home with dozens of stunning pictures.",
+    "sortOrder": 2,
+    "isPublished": true
+  },
+  {
+    "authorName": "יעל",
+    "textHe": "סבלנות אינסופית, הרבה הומור ואור מדהים. ממליצה בחום לכל משפחה.",
+    "textEn": "Endless patience, lots of humour and amazing light. Warmly recommended to every family.",
+    "sortOrder": 3,
+    "isPublished": true
+  },
+  {
+    "authorName": "אפרת",
+    "textHe": "הגלריה הגיעה מהר והתמונות היו ערוכות בעדינות, בלי להגזים. בדיוק הסטייל שלנו.",
+    "textEn": "The gallery arrived quickly and the photos were edited gently, nothing overdone. Exactly our style.",
+    "sortOrder": 4,
+    "isPublished": true
+  },
+  {
+    "authorName": "שירה",
+    "textHe": "צילומי גיל שנה שהיו חגיגה בעצמם. התינוק נהנה, אנחנו נהנינו, והתוצאות מדברות בעד עצמן.",
+    "textEn": "A first-birthday session that was a celebration in itself. The baby enjoyed it, we enjoyed it, and the results speak for themselves.",
+    "sortOrder": 5,
+    "isPublished": false
+  },
+  {
+    "authorName": "דנה",
+    "textHe": "הצילום בחוץ היה חוויה לכל המשפחה. רחלי ידעה בדיוק איך לגרום לכולם להרגיש בנוח.",
+    "textEn": "The outdoor session was an experience for the whole family. Racheli knew exactly how to make everyone comfortable.",
+    "sortOrder": 6,
+    "isPublished": false
+  }
+]

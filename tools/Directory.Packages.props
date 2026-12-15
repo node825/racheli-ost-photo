@@ -1,0 +1,4 @@
+<Project>
+  <!-- Central package versions are defined once, in src/server; the tools reuse them through this shim. -->
+  <Import Project="../src/server/Directory.Packages.props" />
+</Project>

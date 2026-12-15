@@ -1,0 +1,36 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# SQLite database and logs: created on first run, never committed
+app.db
+app.db-shm
+app.db-wal
+logs/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Environment files with local values (the committed template is .env.example)
+.env
+.env.local
+.env.*.local
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# The API media folder (src/server/RacheliOstPhoto.Api/media) is committed: it holds the seed photos.
+# Development uploads land there too; do not commit them.

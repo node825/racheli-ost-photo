@@ -1,0 +1,36 @@
+{
+  "name": "racheli-ost-photo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public website and admin area for children's photographer Racheli Ostrov. Course reference project: Clean Architecture on .NET 10 and React 19.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "src/client"
+  ],
+  "scripts": {
+    "dev": "concurrently --names api,client --prefix-colors blue,magenta \"npm run dev:api\" \"npm run dev:client\"",
+    "dev:api": "dotnet watch --project src/server/RacheliOstPhoto.Api run",
+    "dev:client": "npm run dev --workspace src/client",
+    "build": "npm run build:api && npm run build:client",
+    "build:api": "dotnet build src/server/RacheliOstPhoto.sln -c Release",
+    "build:client": "npm run build --workspace src/client",
+    "test": "npm run test:api && npm run test:client",
+    "test:api": "dotnet test src/server/RacheliOstPhoto.sln",
+    "test:client": "npm run test --workspace src/client",
+    "lint": "npm run lint:api && npm run lint:client",
+    "lint:api": "dotnet format src/server/RacheliOstPhoto.sln --verify-no-changes",
+    "lint:client": "npm run lint --workspace src/client && npm run format:check --workspace src/client",
+    "check": "npm run check:hebrew && npm run check:domain",
+    "check:hebrew": "node scripts/check-hebrew.mjs",
+    "check:domain": "node scripts/check-domain.mjs",
+    "gen:api": "npm run gen:api --workspace src/client",
+    "reset:db": "node scripts/reset-db.mjs",
+    "import:media": "dotnet run --project tools/MediaImport --"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.6"
+  }
+}

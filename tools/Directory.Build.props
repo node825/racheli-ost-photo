@@ -1,0 +1,7 @@
+<Project>
+  <!--
+    Projects under tools/ live outside src/server, so MSBuild would not find the shared build settings by walking
+    up the directory tree. This shim imports them, so the tools are held to the same rules as the solution.
+  -->
+  <Import Project="../src/server/Directory.Build.props" />
+</Project>

@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Shared build targets for every project under src/server. Imported by the SDK after the project file,
+    so this is the place for tweaks that must run after the package assets have been resolved.
+  -->
+
+  <!--
+    SkiaSharp's Windows native package ships an 85 MB debugger symbol file (.pdb) next to each libSkiaSharp.dll,
+    and a build without a runtime identifier copies every runtimes/* asset into the output of each executable and
+    test project: about 255 MB of symbols per project per configuration that nothing here ever reads. Native .pdb
+    files are dropped from the copy list; the libraries themselves and all managed .pdb files are untouched.
+  -->
+  <Target Name="DropNativeDebugSymbols" AfterTargets="ResolveLockFileCopyLocalFiles">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths
+        Remove="@(ReferenceCopyLocalPaths)"
+        Condition="'%(Extension)' == '.pdb' and '%(ReferenceCopyLocalPaths.AssetType)' == 'native'" />
+    </ItemGroup>
+  </Target>
+</Project>

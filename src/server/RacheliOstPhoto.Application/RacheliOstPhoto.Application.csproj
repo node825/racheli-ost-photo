@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Use cases: commands, queries, handlers, validators, DTOs and the interfaces Infrastructure implements. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../RacheliOstPhoto.Domain/RacheliOstPhoto.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Core EF package only: no database provider, no DbContext, no migrations.
+      It gives query handlers the async LINQ operators over IAppDbContext.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Handlers and validators are internal; their unit tests live in the sibling test project. -->
+    <InternalsVisibleTo Include="RacheliOstPhoto.Application.Tests" />
+  </ItemGroup>
+
+</Project>

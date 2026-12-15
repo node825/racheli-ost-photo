@@ -1,0 +1,88 @@
+/*
+ * RacheliOstPhoto design tokens.
+ * Source of truth: docs/design/foundations/*.html.
+ * Intended for Tailwind 4: paste into globals.css inside an @theme block,
+ * or keep as plain custom properties.
+ */
+:root {
+  /* Ground and ink */
+  --color-ground: #fbf7f2;
+  --color-surface: #ffffff;
+  --color-ink: #3a3236;
+  --color-ink-muted: #8a7b80;
+  --color-line: #eee3e0;
+  --color-line-strong: #e8dbd8;
+
+  /* Accent: buttons, active nav, hover links */
+  --color-accent: #c94c73;
+  --color-accent-foreground: #ffffff;
+
+  /* Deep accents: single "dancing" letters inside headlines only */
+  --color-accent-plum: #8c6bb1;
+  --color-accent-sea: #3f7f9e;
+  --color-accent-apricot: #d9823f;
+
+  /* Pastels: backgrounds, gradients, badges, vector illustrations. Never text. */
+  --color-pastel-sage: #a8c3a0;
+  --color-pastel-blossom: #f4b8c1;
+  --color-pastel-butter: #f6dc8c;
+  --color-pastel-sky: #bfd9ea;
+  --color-pastel-lilac: #cdb8e0;
+  --color-pastel-peach: #f7c5a2;
+
+  /* Botanical green for leaf veins and hills in vectors */
+  --color-leaf: #7a9b6e;
+
+  /* Named gradients */
+  --gradient-morning: linear-gradient(135deg, #f4b8c1 0%, #f7c5a2 50%, #f6dc8c 100%);
+  --gradient-evening: linear-gradient(160deg, #bfd9ea 0%, #cdb8e0 100%);
+  --gradient-field: linear-gradient(180deg, #fbf7f2 0%, #a8c3a0 100%);
+
+  /* Typography */
+  --font-display: "Fredoka", sans-serif;      /* headings, weight 500; highlight word 300 */
+  --font-label: "Varela Round", sans-serif;   /* nav, labels, table headers; letter-spacing 0.06em */
+  --font-body: "Assistant", sans-serif;       /* body 300, emphasis 600 */
+
+  --text-h1: 72px;        /* mobile: 44px, line-height 1.05 */
+  --text-h2: 48px;        /* mobile: 36px */
+  --text-h3: 30px;
+  --text-nav: 17px;
+  --text-body: 18px;      /* line-height 1.6 */
+  --text-small: 14px;
+  --text-label: 13px;
+
+  /* Shape */
+  --radius-card: 28px;
+  --radius-card-feature: 90px;   /* the one asymmetric corner on cards and forms */
+  --radius-photo: 24px;
+  --radius-photo-feature: 72px;  /* the one asymmetric corner on photos */
+  --radius-pill: 999px;
+  --radius-input: 14px;
+  --radius-badge: 999px;
+
+  /* Layout */
+  --content-max: 1200px;
+  --gutter: 32px;
+  --admin-sidebar: 240px;
+  --touch-min: 44px;
+  --button-height: 52px;
+
+  /* Motion */
+  --motion-fast: 200ms ease;
+}
+
+/* Status badge colours (admin) */
+:root {
+  --status-new: var(--color-pastel-butter);
+  --status-contacted: var(--color-pastel-sky);
+  --status-scheduled: var(--color-pastel-lilac);
+  --status-completed: var(--color-pastel-sage);
+  --status-cancelled: var(--color-line);
+  --status-published: var(--color-pastel-sage);
+  --status-pending: var(--color-pastel-butter);
+  --status-featured: var(--color-pastel-lilac);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; }
+}

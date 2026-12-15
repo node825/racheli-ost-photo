@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The innermost layer: entities, business rules, Result/Error types and repository interfaces.
+    It has no package references and no project references, by design. Everything else depends on it;
+    it depends on nothing but the base class library.
+  -->
+
+</Project>

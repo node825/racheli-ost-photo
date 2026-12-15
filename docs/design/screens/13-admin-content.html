@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>13-admin-content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Varela+Round&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Assistant',sans-serif;color:#3A3236;background:#FFFFFF}
+a{color:#3A3236;text-decoration:none}a:hover{color:#C94C73}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 980px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-wrap: wrap">
+
+  <aside style="flex: 0 0 240px; background: #3A3236; color: #FBF7F2; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <img src="../assets/logo-light.png" alt="Racheli Ostrov" style="height: 110px; width: 200px; object-fit: cover; object-position: center; margin: -24px 0 -16px">
+    <div style="font-family: 'Varela Round', sans-serif; font-size: 12px; letter-spacing: 0.06em; color: #CDB8E0; padding: 0 12px 8px">ניהול</div>
+    <a href="09-admin-dashboard.html" style="padding: 12px 14px; border-radius: 14px; color: #FBF7F2; font-size: 16px">לוח בקרה</a>
+    <a href="10-admin-photos.html" style="padding: 12px 14px; border-radius: 14px; color: #FBF7F2; font-size: 16px">תמונות</a>
+    <a href="11-admin-catalog.html" style="padding: 12px 14px; border-radius: 14px; color: #FBF7F2; font-size: 16px">קטגוריות וחבילות</a>
+    <a href="12-admin-bookings.html" style="padding: 12px 14px; border-radius: 14px; color: #FBF7F2; font-size: 16px; display: flex; justify-content: space-between; align-items: center"><span>בקשות צילום</span><span style="background: #F6DC8C; color: #3A3236; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px">3</span></a>
+    <a href="13-admin-content.html" style="padding: 12px 14px; border-radius: 14px; background: #C94C73; color: #FFFFFF; font-size: 16px; font-weight: 600">תוכן והגדרות</a>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 300">
+      <a href="01-home.html" style="color: #CDB8E0">לאתר הציבורי</a>
+      <a href="08-admin-login.html" style="color: #CDB8E0">התנתקות</a>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <h1 style="margin: 0; font-family: 'Fredoka', sans-serif; font-size: 44px; font-weight: 500; line-height: 1.05">תוכן והגדרות</h1>
+
+    <div style="display: flex; gap: 8px; border-bottom: 1px solid #EEE3E0; flex-wrap: wrap">
+      <a href="13-admin-content.html" style="padding: 12px 18px; border-bottom: 3px solid #C94C73; font-size: 16px; font-weight: 600; color: #C94C73">הגדרות האתר</a>
+      <a href="13-admin-content.html" style="padding: 12px 18px; border-bottom: 3px solid transparent; font-size: 16px; font-weight: 600">המלצות (6)</a>
+      <a href="13-admin-content.html" style="padding: 12px 18px; border-bottom: 3px solid transparent; font-size: 16px; font-weight: 600">שאלות נפוצות (7)</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start">
+      <section style="border: 1px solid #EEE3E0; border-radius: 22px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <h2 style="grid-column: span 2; margin: 0; font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 500">פרטי האתר</h2>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">שם הצלמת (עברית)<input type="text" value="רחלי אוסטרוב" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Name (English)<input type="text" value="Racheli Ostrov" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box; direction: ltr"></label>
+        <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">משפט פתיחה (עברית)<input type="text" value="רגעים קטנים שנשארים גדולים" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box"></label>
+        <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Tagline (English)<input type="text" value="Little moments that stay big" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box; direction: ltr"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">טלפון / WhatsApp<input type="tel" placeholder="05X-XXXXXXX" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box; direction: ltr"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">אימייל<input type="email" placeholder="[email]" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box; direction: ltr"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">אינסטגרם<input type="text" placeholder="@" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box; direction: ltr"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">אזור פעילות<input type="text" value="ירושלים והסביבה" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; min-height: 44px; box-sizing: border-box"></label>
+        <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">טקסט אודות (עברית)<textarea rows="4" style="font-family: 'Assistant', sans-serif; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E8DBD8; resize: vertical">[3-4 משפטים בגוף ראשון]</textarea></label>
+        <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">תמונות ה-hero בדף הבית (2-4)<div style="display: flex; gap: 10px"><div style="width: 72px; height: 90px; border-radius: 14px; background: linear-gradient(160deg, #F7C5A2, #F4B8C1)"></div><div style="width: 72px; height: 90px; border-radius: 14px; background: linear-gradient(160deg, #BFD9EA, #CDB8E0)"></div><button type="button" style="font-family: 'Assistant', sans-serif; width: 72px; height: 90px; border-radius: 14px; border: 2px dashed #CDB8E0; background: #FBF7F2; font-size: 13px; font-weight: 600; cursor: pointer">הוספה</button></div></div>
+        <div style="grid-column: span 2; display: flex; justify-content: flex-end; gap: 10px">
+          <button type="button" style="font-family: 'Assistant', sans-serif; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #C94C73; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">שמירת הגדרות</button>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <section style="border: 1px solid #EEE3E0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 500">המלצות</h2><button type="button" style="font-family: 'Assistant', sans-serif; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A3236; background: transparent; font-size: 14px; font-weight: 600; cursor: pointer">הוספה</button></div>
+          <div style="background: #FBF7F2; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 15px; font-weight: 300; line-height: 1.5">"[ציטוט של הורה, 1-2 משפטים]"</div><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="font-weight: 600">[שם], אמא של [שם]</span><span style="background: #A8C3A0; padding: 3px 10px; border-radius: 999px; font-weight: 600">מפורסם</span></div></div>
+          <div style="background: #FBF7F2; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 15px; font-weight: 300; line-height: 1.5">"[ציטוט של הורה, 1-2 משפטים]"</div><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="font-weight: 600">[שם], אבא של [שם]</span><span style="background: #F6DC8C; padding: 3px 10px; border-radius: 999px; font-weight: 600">טיוטה</span></div></div>
+          <a href="13-admin-content.html" style="font-size: 14px; font-weight: 600; color: #C94C73">לכל 6 ההמלצות</a>
+        </section>
+
+        <section style="border: 1px solid #EEE3E0; border-radius: 22px 22px 22px 70px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 500">שאלות נפוצות</h2><button type="button" style="font-family: 'Assistant', sans-serif; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A3236; background: transparent; font-size: 14px; font-weight: 600; cursor: pointer">הוספה</button></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEE3E0; font-size: 15px"><span style="font-weight: 600">מה ללבוש?</span><span style="font-size: 12px; color: #8A7B80">לפני · פעיל</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEE3E0; font-size: 15px"><span style="font-weight: 600">מה קורה אם הילד בוכה?</span><span style="font-size: 12px; color: #8A7B80">במהלך · פעיל</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEE3E0; font-size: 15px"><span style="font-weight: 600">מתי מקבלים את התמונות?</span><span style="font-size: 12px; color: #8A7B80">אחרי · פעיל</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 15px"><span style="font-weight: 600">אפשר להזמין אלבום?</span><span style="font-size: 12px; color: #8A7B80">אחרי · כבוי</span></div>
+          <a href="13-admin-content.html" style="font-size: 14px; font-weight: 600; color: #C94C73">לכל 7 השאלות</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

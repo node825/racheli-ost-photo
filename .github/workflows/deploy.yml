@@ -1,0 +1,131 @@
+# Deploy to the VPS after CI passes on main (deploy/README.md describes the server and the secrets).
+#
+# Builds a self-contained API for the server's CPU (TARGET_RUNTIME), the React site and an EF Core migration bundle, uploads them as
+# a new release over SSH, then runs deploy/activate-release.sh on the server: migrate, switch, restart,
+# health check, roll back on failure. Seed photos are copied once into the server's media folder.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two deploys at once; a newer one waits for the running one instead of cancelling it mid-switch.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to production
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://${{ vars.SITE_DOMAIN }}
+    env:
+      # The server is a Hetzner CAX11 (Arm64). For an Intel/AMD server use linux-x64.
+      TARGET_RUNTIME: linux-arm64
+      RELEASE_ID: ${{ github.run_number }}-${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      # Environment variables and secrets are visible only inside the job, not in its `if`.
+      - name: Check the production environment is configured
+        env:
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+          HAS_HOST: ${{ secrets.DEPLOY_HOST != '' }}
+          HAS_KEY: ${{ secrets.DEPLOY_SSH_KEY != '' }}
+          HAS_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS != '' }}
+        run: |
+          missing=""
+          [ -n "$SITE_DOMAIN" ] || missing="$missing SITE_DOMAIN"
+          [ "$HAS_HOST" = true ] || missing="$missing DEPLOY_HOST"
+          [ "$HAS_KEY" = true ] || missing="$missing DEPLOY_SSH_KEY"
+          [ "$HAS_KNOWN_HOSTS" = true ] || missing="$missing DEPLOY_KNOWN_HOSTS"
+          if [ -n "$missing" ]; then
+            echo "::error::The production environment is missing:$missing (deploy/README.md, step 5)"
+            exit 1
+          fi
+
+      - name: Checkout the commit CI tested
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Publish the API (self-contained, for TARGET_RUNTIME)
+        run: dotnet publish src/server/RacheliOstPhoto.Api -c Release -r "$TARGET_RUNTIME" --self-contained -o release/api
+
+      - name: Build the site
+        env:
+          VITE_API_URL: https://${{ vars.SITE_DOMAIN }}
+        run: |
+          npm run build --workspace src/client
+          cp -r src/client/dist release/site
+
+      # The runner is x64 and cannot run an Arm bundle, so the migrations are proven here with the EF tool.
+      - name: Smoke-test the migrations on an empty database
+        run: |
+          dotnet tool restore
+          dotnet ef database update \
+            --project src/server/RacheliOstPhoto.Infrastructure \
+            --startup-project src/server/RacheliOstPhoto.Api \
+            --connection "Data Source=$RUNNER_TEMP/smoke.db"
+
+      # A standalone executable that applies pending migrations; the server needs no .NET SDK.
+      - name: Build the migration bundle
+        run: |
+          dotnet ef migrations bundle \
+            --project src/server/RacheliOstPhoto.Infrastructure \
+            --startup-project src/server/RacheliOstPhoto.Api \
+            -r "$TARGET_RUNTIME" --self-contained -o release/efbundle
+
+      - name: Add the seed files
+        run: cp -r seed release/seed
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload the release
+        env:
+          TARGET: racheli@${{ secrets.DEPLOY_HOST }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key"
+          rsync -az --delete -e "$SSH" release/ "$TARGET:/srv/racheli/releases/$RELEASE_ID/"
+          rsync -az -e "$SSH" deploy/activate-release.sh "$TARGET:/srv/racheli/releases/$RELEASE_ID/"
+          # Seed photos: copied once, never overwriting or deleting what the admin uploaded.
+          rsync -az --ignore-existing -e "$SSH" src/server/RacheliOstPhoto.Api/media/ "$TARGET:/srv/racheli/media/"
+
+      - name: Activate
+        env:
+          TARGET: racheli@${{ secrets.DEPLOY_HOST }}
+        run: ssh -i ~/.ssh/deploy_key "$TARGET" "bash /srv/racheli/releases/$RELEASE_ID/activate-release.sh $RELEASE_ID"
+
+      - name: Check the public site
+        run: |
+          curl -fsS "https://${{ vars.SITE_DOMAIN }}/health" > /dev/null
+          curl -fsS "https://${{ vars.SITE_DOMAIN }}/" | grep -q '<div id="root">'

@@ -1,0 +1,65 @@
+[
+  {
+    "section": "Before",
+    "questionHe": "מה כדאי להלביש לילדים?",
+    "questionEn": "What should the children wear?",
+    "answerHe": "בגדים נוחים בגוונים רכים ואחידים, בלי כתוביות גדולות. כדאי להביא בגד אחד להחלפה.",
+    "answerEn": "Comfortable clothes in soft, plain colours, without large prints. Bring one change of clothes.",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "section": "Before",
+    "questionHe": "באיזו שעה הכי טוב לצלם בחוץ?",
+    "questionEn": "What time of day is best for an outdoor session?",
+    "answerHe": "בשעה שלפני השקיעה האור הכי רך ומחמיא. בחורף גם אחר הצהריים המוקדמות עובד מצוין.",
+    "answerEn": "The hour before sunset gives the softest, most flattering light. In winter the early afternoon works well too.",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "section": "Before",
+    "questionHe": "ומה אם הילד לא במצב רוח?",
+    "questionEn": "What if my child is not in the mood?",
+    "answerHe": "זה קורה, וזה בסדר. לא לוחצים: משחקים, עושים הפסקה ומחכים לרגע הנכון. הרגעים האמיתיים יוצאים הכי יפים.",
+    "answerEn": "It happens, and that is fine. No pressure: we play, take a break and wait for the right moment. The real moments make the best pictures.",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "section": "During",
+    "questionHe": "כמה זמן נמשך הצילום?",
+    "questionEn": "How long does a session take?",
+    "answerHe": "בין 45 דקות לשעתיים, לפי החבילה. עם ילדים קטנים עובדים בקצב שלהם.",
+    "answerEn": "Between 45 minutes and two hours, depending on the package. With little ones we go at their pace.",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "section": "During",
+    "questionHe": "אפשר להצטרף לתמונות?",
+    "questionEn": "Can parents be in the photos?",
+    "answerHe": "בוודאי. בכל צילום נשארות כמה דקות לתמונות משפחתיות, גם אם לא תכננתם.",
+    "answerEn": "Of course. Every session leaves a few minutes for family photos, even if you did not plan on it.",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "section": "After",
+    "questionHe": "מתי מקבלים את התמונות?",
+    "questionEn": "When do we get the photos?",
+    "answerHe": "גלריה מקוונת עם התמונות הערוכות נשלחת תוך 14 ימי עבודה.",
+    "answerEn": "An online gallery with the edited photos is sent within 14 working days.",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "section": "After",
+    "questionHe": "איך מקבלים את התמונות, ואפשר להדפיס?",
+    "questionEn": "How are the photos delivered, and can we print them?",
+    "answerHe": "הגלריה מאפשרת הורדה באיכות מלאה והדפסה חופשית. אפשר להוסיף הדפסות מוגדלות לפי בקשה.",
+    "answerEn": "The gallery allows full-quality download and free printing. Enlarged prints can be added on request.",
+    "sortOrder": 2,
+    "isActive": true
+  }
+]

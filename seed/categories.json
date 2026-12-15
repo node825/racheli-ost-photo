@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "chalaka",
+    "nameHe": "חאלקה",
+    "nameEn": "Chalaka",
+    "descriptionHe": "התספורת הראשונה בגיל שלוש: רגע אחד מרגש והמון תמונות לזכור אותו.",
+    "descriptionEn": "The first haircut at age three: one moving moment and many pictures to remember it by.",
+    "sortOrder": 1,
+    "isActive": true,
+    "isListed": true
+  },
+  {
+    "slug": "outdoor",
+    "nameHe": "צילומי חוץ",
+    "nameEn": "Outdoor",
+    "descriptionHe": "אור טבעי, שדות ופארקים, וילדים שרצים חופשי בלי להסתכל למצלמה.",
+    "descriptionEn": "Natural light, fields and parks, and children running free without looking at the camera.",
+    "sortOrder": 2,
+    "isActive": true,
+    "isListed": true
+  },
+  {
+    "slug": "first-birthday",
+    "nameHe": "גיל שנה",
+    "nameEn": "First birthday",
+    "descriptionHe": "העוגה, הבלונים והחיוך הראשון עם שיניים.",
+    "descriptionEn": "The cake, the balloons and the first smile with teeth.",
+    "sortOrder": 3,
+    "isActive": true,
+    "isListed": true
+  },
+  {
+    "slug": "studio",
+    "nameHe": "סטודיו",
+    "nameEn": "Studio",
+    "descriptionHe": "רקע נקי, תאורה רכה וכל תשומת הלב לפנים.",
+    "descriptionEn": "A clean background, soft light and all the attention on the face.",
+    "sortOrder": 4,
+    "isActive": true,
+    "isListed": true
+  },
+  {
+    "slug": "family",
+    "nameHe": "משפחה ואחים",
+    "nameEn": "Family and siblings",
+    "descriptionHe": "כולם ביחד, גם כשאף אחד לא מסתכל למצלמה.",
+    "descriptionEn": "Everyone together, even when nobody is looking at the camera.",
+    "sortOrder": 5,
+    "isActive": true,
+    "isListed": true
+  },
+  {
+    "slug": "behind-the-scenes",
+    "nameHe": "מאחורי הקלעים",
+    "nameEn": "Behind the scenes",
+    "descriptionHe": "איך נראה יום צילום מהצד של רחלי.",
+    "descriptionEn": "What a photo day looks like from Racheli's side.",
+    "sortOrder": 6,
+    "isActive": true,
+    "isListed": false
+  }
+]

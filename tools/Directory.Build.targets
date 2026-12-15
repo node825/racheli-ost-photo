@@ -1,0 +1,4 @@
+<Project>
+  <!-- Same shim as Directory.Build.props: the shared targets (native .pdb trimming) apply to the tools too. -->
+  <Import Project="../src/server/Directory.Build.targets" />
+</Project>

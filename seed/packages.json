@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "studio",
+    "nameHe": "סטודיו",
+    "nameEn": "Studio",
+    "descriptionHe": "צילום קצר וממוקד בסטודיו, מתאים במיוחד לתינוקות ולפעוטות.",
+    "descriptionEn": "A short, focused studio session, ideal for babies and toddlers.",
+    "priceIls": 550,
+    "durationMinutes": 45,
+    "includedPhotos": 10,
+    "sortOrder": 1,
+    "isHighlighted": false,
+    "isSample": true,
+    "features": [
+      { "textHe": "45 דקות בסטודיו", "textEn": "45 minutes in the studio" },
+      { "textHe": "10 תמונות ערוכות", "textEn": "10 edited photos" },
+      { "textHe": "גלריה מקוונת לשיתוף", "textEn": "Online gallery to share" }
+    ]
+  },
+  {
+    "slug": "outdoor",
+    "nameHe": "צילומי חוץ",
+    "nameEn": "Outdoor session",
+    "descriptionHe": "שעה של צילום באור טבעי, במיקום שנבחר יחד.",
+    "descriptionEn": "An hour of natural-light photography at a location we choose together.",
+    "priceIls": 750,
+    "durationMinutes": 60,
+    "includedPhotos": 15,
+    "sortOrder": 2,
+    "isHighlighted": true,
+    "isSample": false,
+    "features": [
+      { "textHe": "צילום בחוץ באור טבעי", "textEn": "Outdoor session in natural light" },
+      { "textHe": "15 תמונות ערוכות", "textEn": "15 edited photos" },
+      { "textHe": "גלריה מקוונת לשיתוף", "textEn": "Online gallery to share" },
+      { "textHe": "בחירת מיקום יחד", "textEn": "Location chosen together" }
+    ]
+  },
+  {
+    "slug": "family",
+    "nameHe": "משפחה",
+    "nameEn": "Family",
+    "descriptionHe": "שעתיים רגועות עם כל המשפחה, כולל הדפסה מוגדלת אחת.",
+    "descriptionEn": "Two relaxed hours with the whole family, including one enlarged print.",
+    "priceIls": 1400,
+    "durationMinutes": 120,
+    "includedPhotos": 30,
+    "sortOrder": 3,
+    "isHighlighted": false,
+    "isSample": true,
+    "features": [
+      { "textHe": "שעתיים של צילום", "textEn": "Two hours of photography" },
+      { "textHe": "30 תמונות ערוכות", "textEn": "30 edited photos" },
+      { "textHe": "הדפסה מוגדלת אחת", "textEn": "One enlarged print" },
+      { "textHe": "גלריה מקוונת לשיתוף", "textEn": "Online gallery to share" }
+    ]
+  }
+]

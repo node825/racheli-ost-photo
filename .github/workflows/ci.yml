@@ -1,0 +1,73 @@
+# Continuous integration: repository checks, lint, build and tests for both sides.
+#
+# Node matrix: 22 is the documented baseline (.nvmrc, README, student install),
+# 24 is the version the primary build machine develops on. Both must stay green; a 22-only
+# breakage is fixed, not backlogged.
+#
+# Linux runner: the image pipeline uses SkiaSharp, whose Linux native assets are
+# referenced only on Linux builds. Running CI on ubuntu proves that path, which developers on
+# Windows and macOS never exercise locally. Release builds need no licence key.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build and test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The SDK version and roll-forward policy come from global.json (10.0.100, latestFeature).
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      # Hebrew grep over .cs/.ts/.tsx/.json/.md and Domain without package references.
+      - name: Repository checks
+        run: npm run check
+
+      # dotnet format restores the solution itself before verifying, then eslint and prettier run on the client.
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm run test
+
+      # The Vite output is small; one copy is enough, so only the baseline Node version uploads it.
+      - name: Upload client build
+        if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-dist
+          path: src/client/dist
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,42 @@
+# Caddy in front of the API on the VPS: automatic HTTPS, the built React site as static files, and
+# /api, /media and /health forwarded to Kestrel on loopback. One origin, so the browser needs no CORS.
+# SITE_DOMAIN comes from /etc/caddy/site.env (written by deploy/setup-server.sh). For an apex domain the
+# setup script appends a www-to-apex redirect block; a subdomain gets none, since www.<subdomain> has no DNS.
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	# The API sets its own security headers (SecurityHeadersMiddleware); Caddy only adds HSTS.
+	@backend path /api/* /media/* /health /health/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:5000
+		header Strict-Transport-Security "max-age=31536000"
+	}
+
+	handle {
+		root * /srv/racheli/current/site
+		header {
+			Strict-Transport-Security "max-age=31536000"
+			X-Content-Type-Options "nosniff"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			X-Frame-Options "DENY"
+			Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'"
+		}
+
+		# Vite's hashed bundles never change; index.html must always be fresh so a deploy takes effect.
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@html path / /index.html
+		header @html Cache-Control "no-cache"
+
+		# Client-side routes (/he/gallery, /admin/...) fall back to the SPA shell.
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/access.log {
+			roll_keep 14
+		}
+	}
+}

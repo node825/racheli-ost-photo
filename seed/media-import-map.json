@@ -1,0 +1,22 @@
+{
+  "$comment": "File-name prefix to category slug for the media import tool. Prefixes are matched at the start of the file name, longest first; anything else goes to fallbackSlug.",
+  "fallbackSlug": "family",
+  "prefixes": [
+    {
+      "prefix": "חאלקה",
+      "slug": "chalaka"
+    },
+    {
+      "prefix": "חוץ",
+      "slug": "outdoor"
+    },
+    {
+      "prefix": "גיל שנה",
+      "slug": "first-birthday"
+    },
+    {
+      "prefix": "סטודיו",
+      "slug": "studio"
+    }
+  ]
+}

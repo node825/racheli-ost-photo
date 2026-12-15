@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The one-off media import console: a folder of originals becomes three WebP variants per image
+    plus unpublished Photo rows. It reuses the Infrastructure implementations (SkiaSharpProcessor, LocalMediaStorage,
+    AppDbContext) through AddInfrastructure and never re-implements them. Run from the repository root with
+    `npm run import:media` followed by the source folder (see Program.cs for the options).
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RacheliOstPhoto.MediaImport</RootNamespace>
+    <AssemblyName>RacheliOstPhoto.MediaImport</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/server/RacheliOstPhoto.Infrastructure/RacheliOstPhoto.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Generic host: in-memory configuration, console logging and the start-up options validation AddInfrastructure relies on. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RacheliOstPhoto.MediaImport.Tests" />
+  </ItemGroup>
+
+</Project>
