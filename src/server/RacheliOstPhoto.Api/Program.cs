@@ -92,6 +92,7 @@ try
     app.UseStatusCodePages();
     app.UseMiddleware<SecurityHeadersMiddleware>();
     app.UseSerilogRequestLogging();
+    app.UseMiddleware<ClientAbortMiddleware>(); // inside the request log, so an aborted request is logged as 499
     app.UseCors();
     app.UseRateLimiter();
     app.UseAuthentication();
