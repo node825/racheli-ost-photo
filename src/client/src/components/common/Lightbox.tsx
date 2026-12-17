@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { PhotoImage } from '@/components/common/PhotoGrid';
+import { SharePhotoButton } from '@/components/common/SharePhotoButton';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -101,6 +102,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
                     </Button>
                   </>
                 )}
+                <SharePhotoButton photo={photo} />
                 <Button asChild variant="primary" size="sm">
                   <Link to={localized('booking')}>{t('category.lightboxBook')}</Link>
                 </Button>

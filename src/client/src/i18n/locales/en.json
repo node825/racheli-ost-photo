@@ -76,7 +76,12 @@
     "empty": "Photos for this category are coming soon.",
     "lightboxBook": "Book a session",
     "counter": "{{index}} of {{total}}",
-    "openPhoto": "Open the photo in a large view"
+    "openPhoto": "Open the photo in a large view",
+    "share": "Share photo",
+    "sharing": "Preparing the photo...",
+    "shareCopied": "The photo link was copied",
+    "shareReady": "The photo is ready. Press share again.",
+    "shareFailed": "We could not share the photo. Please try again."
   },
   "packages": {
     "eyebrow": "Packages and prices",
